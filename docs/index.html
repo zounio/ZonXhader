@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <title>ZonXhader v4 — ReShade for ZonX</title>
+  <meta name="description" content="Compare six original ZonX scenes with the v4 SDR ReShade preset. Download the effect and follow the installation guide.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="m6 8-4 4 4 4m12-8 4 4-4 4M2 12h7m6 0h7M12 3v18"/></symbol>
+  </svg>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="#compare"><img src="mark.svg" alt="" width="34" height="32">ZonXhader<span>v4</span></a>
+      <nav aria-label="Main"><a href="#compare">Compare</a><a href="#install">Installation</a></nav>
+      <a class="github" href="https://github.com/zounio/ZonXhader" aria-label="GitHub repository" title="GitHub repository">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.1.8-.25.8-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.26.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08a4.48 4.48 0 0 1 1.19 3.11c0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      </a>
+      <a class="download" href="ZonXhader-v4.zip" download><svg aria-hidden="true"><use href="#down"/></svg>Download v4</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="compare" aria-label="Scene comparison">
+      <div class="heading">
+        <div class="count"><b id="num">01</b> / 06</div>
+        <h1 id="title" aria-live="polite">Poolside</h1>
+        <span class="hint"><svg aria-hidden="true"><use href="#drag"/></svg>Drag to compare</span>
+        <button id="prev" aria-label="Previous scene" title="Previous scene"><svg><use href="#left"/></svg></button>
+        <button id="next" aria-label="Next scene" title="Next scene"><svg><use href="#right"/></svg></button>
+      </div>
+      <div id="screen">
+        <div id="stage">
+          <img id="on" src="scenes/pool-on.webp" alt="A sunny pool deck surrounded by palms with ZonXhader v4">
+          <img id="off" src="scenes/pool-off.webp" alt="Original pool deck">
+          <span class="tag original">ReShade off</span><span class="tag graded">ZonXhader v4</span>
+          <div class="divider"><span><svg><use href="#left"/></svg><svg><use href="#right"/></svg></span></div>
+          <input type="range" min="0" max="100" step="0.1" value="44" id="split" aria-label="ReShade off coverage" aria-describedby="instruction">
+          <button id="full" aria-label="Enter fullscreen" title="Enter fullscreen"><svg><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to change scenes and drag the divider.</noscript>
+      <p id="error" role="alert" hidden>Couldn’t load that pair. Extract the entire gallery folder and try again.</p>
+      <div class="strip" role="group" aria-label="Select scene">
+        <button data-id="pool" aria-pressed="true"><img src="scenes/pool-thumb.webp" alt="">Poolside</button>
+        <button data-id="palms" aria-pressed="false"><img src="scenes/palms-thumb.webp" alt="">Palm grove</button>
+        <button data-id="beach" aria-pressed="false"><img src="scenes/beach-thumb.webp" alt="">Beachfront</button>
+        <button data-id="lobby" aria-pressed="false"><img src="scenes/lobby-thumb.webp" alt="">Hotel lobby</button>
+        <button data-id="skyline" aria-pressed="false"><img src="scenes/skyline-thumb.webp" alt="">Skyline</button>
+        <button data-id="night" aria-pressed="false"><img src="scenes/night-thumb.webp" alt="">After dark</button>
+      </div>
+      <p class="caption" id="detail">Watch the blue tiles at the waterline and the pink flowers on the right.</p>
+      <p class="note" id="instruction">Drag left to see more of v4. Use the arrow keys on the slider, or press 1–6 to change scenes. Each pair uses one 1080p frame. We smoothed sky artifacts in the outdoor shots, applied v4 to a copy in ReShade, then upscaled both sides to 4K.</p>
+    </section>
+    <section id="install" hidden>
+      <div class="eyebrow">ZonXhader v4 &nbsp; / &nbsp; Windows x64</div>
+      <h1>Installation</h1>
+      <p>This preset is tuned for SDR. It sharpens fine detail, cools pale skies and brings out color in water and foliage. It works on the whole frame, including the HUD.</p>
+      <h2>1. Get the files</h2>
+      <ul>
+        <li>Start with a working <a href="https://github.com/zounio/ZonX/releases">ZonX Windows build</a> and your own game files. Launch once, then close ZonX. Use SDR output.</li>
+        <li>Download the standard <a href="https://reshade.me/#download">ReShade installer</a>. The captures used ReShade 6.9.0 with ZonX 1.2.4.</li>
+        <li>Get <a href="ZonXhader-v4.zip" download>ZonXhader-v4.zip</a>. It contains only the custom effect and preset. No shader packs, add-ons or depth buffer access are required.</li>
+      </ul>
+      <h2>2. Set up ReShade</h2>
+      <p>If ReShade already opens in ZonX, skip to step 3. Back up existing settings before making changes.</p>
+      <p><strong>Standard setup.</strong> In ReShade Setup, browse to <code>bin\ZonX.exe</code> inside your ZonX folder. Select DirectX 10/11/12 and skip optional effect packs. The launcher in the parent folder is a separate program.</p>
+      <details>
+        <summary>Already using OptiScaler or another dxgi.dll?</summary>
+        <p>Keep the existing <code>dxgi.dll</code>. If <a href="https://github.com/optiscaler/OptiScaler/releases">OptiScaler</a> owns that file, open the official ReShade setup EXE as an archive with <a href="https://www.7-zip.org/">7-Zip</a>. Extract only <code>ReShade64.dll</code> beside <code>ZonX.exe</code>. Set <code>LoadReshade = true</code> under <code>[Plugins]</code> in <code>OptiScaler.ini</code>. Use only one ReShade loader.</p>
+        <p>For a different loader, check its compatibility instructions before installing ReShade.</p>
+      </details>
+      <h2>3. Extract into bin</h2>
+      <p>Merge the contents of the ZIP into the folder containing <code>ZonX.exe</code>. The two files should end up here.</p>
+      <pre>bin\
+├── ZonX.exe
+├── ZonXhader-v4.ini
+└── reshade-shaders\
+    └── Shaders\
+        └── ScarletCrispV4.fx</pre>
+      <h2>4. Turn it on</h2>
+      <p>Launch ZonX and press <kbd>Home</kbd> to open ReShade. Choose <code>ZonXhader-v4.ini</code> from the preset picker and check <strong>ScarletCrispV4</strong>. Toggle its checkbox for a before and after view. To soften the effect, lower <strong>Overall mix</strong>.</p>
+      <details>
+        <summary>Effect missing or colors look wrong?</summary>
+        <p>In ReShade → Settings, add <code>.\reshade-shaders\Shaders</code> to Effect search paths. Return to Home and press Reload. Check SDR output, disable other grading effects and confirm the preset is selected. If Home does nothing, check for a ReShade banner at startup and confirm you installed beside the running ZonX.exe.</p>
+      </details>
+      <details>
+        <summary>How do I uninstall it?</summary>
+        <p>Switch back to your previous preset, exit ZonX and delete the two files from step 3. Leave any shared ReShade and OptiScaler files in place.</p>
+      </details>
+      <a href="#compare">← Back to comparisons</a>
+    </section>
+  </main>
+</body>
+</html>
