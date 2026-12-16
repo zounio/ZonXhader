@@ -82,6 +82,12 @@ async function changeScene(index) {
   const name = button.textContent;
   get('error').hidden = true;
   stage.setAttribute('aria-busy', 'true');
+  get('loading').hidden = true;
+  const timer = setTimeout(() => {
+    if (token !== request) return;
+    get('loading').textContent = 'Loading ' + name + '…';
+    get('loading').hidden = false;
+  }, 300);
   try {
     // Decode both captures before swapping either side of the comparison.
     const pair = await Promise.all(['on', 'off'].map(async side => {
@@ -109,7 +115,11 @@ async function changeScene(index) {
     intended = current;
     get('error').hidden = false;
   } finally {
-    if (token === request) stage.removeAttribute('aria-busy');
+    clearTimeout(timer);
+    if (token === request) {
+      get('loading').hidden = true;
+      stage.removeAttribute('aria-busy');
+    }
   }
 }
 

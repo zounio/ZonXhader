@@ -2,9 +2,9 @@
 
 An SDR ReShade preset for [ZonX](https://github.com/zounio/ZonX). Bring out the blue in the water, the edges of palm leaves and the lights along the coast after dark. Adjust the whole look with **Overall mix**, or tune the sky, shadows and fine detail separately.
 
-**[Download the preset and effect](https://github.com/zounio/ZonXhader/raw/refs/heads/main/docs/ZonXhader.zip)** · **[Download the interactive viewer](https://github.com/zounio/ZonXhader/raw/refs/heads/main/ZonXhader-Viewer.zip)** · **[Installation](#installation)**
+**[Compare 10 scenes in your browser](https://zounio.github.io/ZonXhader/)** · **[Installation](#installation)** · **[Download the preset and effect](https://github.com/zounio/ZonXhader/raw/refs/heads/main/docs/ZonXhader.zip)**
 
-![Poolside with ReShade off on the left and ZonXhader on the right](docs/preview.jpg)
+[![Poolside with ReShade off on the left and ZonXhader on the right](docs/preview.jpg)](https://zounio.github.io/ZonXhader/)
 
 ## Installation
 
