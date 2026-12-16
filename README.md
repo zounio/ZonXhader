@@ -1,25 +1,10 @@
-# ZonXhader v4
+# ZonXhader
 
 An SDR ReShade preset for [ZonX](https://github.com/zounio/ZonX). Bring out the blue in the water, the edges of palm leaves and the lights along the coast after dark. Adjust the whole look with **Overall mix**, or tune the sky, shadows and fine detail separately.
 
-**[Download the preset and effect](https://github.com/zounio/ZonXhader/raw/refs/heads/main/docs/ZonXhader-v4.zip)** · **[Interactive gallery](https://github.com/zounio/ZonXhader/releases)** · **[Installation](#installation)**
+**[Download the preset and effect](https://github.com/zounio/ZonXhader/raw/refs/heads/main/docs/ZonXhader.zip)** · **[Download the interactive viewer](https://github.com/zounio/ZonXhader/raw/refs/heads/main/ZonXhader-Viewer.zip)** · **[Installation](#installation)**
 
-[![Poolside comparison with ReShade off on the left and ZonXhader v4 on the right](docs/preview.jpg)](https://github.com/zounio/ZonXhader/releases)
-
-## Compare six scenes
-
-Download **ZonXhader-v4-gallery.html** from [Releases](https://github.com/zounio/ZonXhader/releases) and open it in your browser. The slider works offline. Drag left to reveal more of v4, use the fullscreen button for a closer look, or press **1–6** to switch scenes. If you have the repository, open `docs/index.html` directly.
-
-| Scene | Look for | Full images |
-| --- | --- | --- |
-| Poolside | Blue tiles, pink flowers and reflections | [Off](docs/scenes/pool-off.webp) · [v4](docs/scenes/pool-on.webp) |
-| Palm grove | Leaves against the clouds and detail in the grass | [Off](docs/scenes/palms-off.webp) · [v4](docs/scenes/palms-on.webp) |
-| Beachfront | Orange umbrellas and the turquoise shoreline | [Off](docs/scenes/beach-off.webp) · [v4](docs/scenes/beach-on.webp) |
-| Hotel lobby | Teal window light and metalwork in the shadows | [Off](docs/scenes/lobby-off.webp) · [v4](docs/scenes/lobby-on.webp) |
-| Skyline | Helicopter paint and distant hotel windows | [Off](docs/scenes/skyline-off.webp) · [v4](docs/scenes/skyline-on.webp) |
-| After dark | Rooftop lights and shadows along the beachfront | [Off](docs/scenes/night-off.webp) · [v4](docs/scenes/night-on.webp) |
-
-Each comparison starts with one 1920×1080 screenshot taken with ReShade off. We smoothed sky artifacts in the outdoor shots, applied the included v4 shader to a copy in ReShade, then upscaled both images to 3840×2160. The sky cleanup and upscaling were done for the gallery only.
+![Poolside with ReShade off on the left and ZonXhader on the right](docs/preview.jpg)
 
 ## Installation
 
@@ -29,7 +14,7 @@ Each comparison starts with one 1920×1080 screenshot taken with ReShade off. We
 | --- | --- |
 | [ZonX for Windows x64](https://github.com/zounio/ZonX/releases) | A working installation with your own game files. Use SDR output. |
 | [ReShade](https://reshade.me/#download) | The standard Windows installer. The screenshots use ZonX 1.2.4 and ReShade 6.9.0. |
-| [ZonXhader-v4.zip](https://github.com/zounio/ZonXhader/raw/refs/heads/main/docs/ZonXhader-v4.zip) | Only the custom `.fx` effect and its `.ini` preset. |
+| [ZonXhader.zip](https://github.com/zounio/ZonXhader/raw/refs/heads/main/docs/ZonXhader.zip) | Only the custom `.fx` effect and its `.ini` preset. |
 
 No extra shader packs, textures, depth access or add-ons are required. The ZIP contains no game files, ReShade runtime, ZonX binaries or OptiScaler files.
 
@@ -53,20 +38,20 @@ Launch ZonX once to check that it works, then close it. Back up any existing set
 
 ### 2. Copy the two files
 
-Extract the contents of **ZonXhader-v4.zip** into the folder containing `ZonX.exe`. Merge the `reshade-shaders` folder if it already exists. If you downloaded the whole repository, copy the contents of [preset](preset/) instead.
+Extract the contents of **ZonXhader.zip** into the folder containing `ZonX.exe`. Merge the `reshade-shaders` folder if it already exists. If you downloaded the whole repository, copy the contents of [preset](preset/) instead.
 
 ```text
 bin\
 ├── ZonX.exe
-├── ZonXhader-v4.ini
+├── ZonXhader.ini
 └── reshade-shaders\
     └── Shaders\
-        └── ScarletCrispV4.fx
+        └── ZonXhader.fx
 ```
 
-### 3. Turn on v4
+### 3. Turn on ZonXhader
 
-Start ZonX and press **Home** to open ReShade. Choose **ZonXhader-v4.ini** in the preset picker. Check **ScarletCrispV4** in the effects list. Toggle that checkbox to compare the result in your own scene.
+Start ZonX and press **Home** to open ReShade. Choose **ZonXhader.ini** in the preset picker. Check **ZonXhader** in the effects list. Toggle that checkbox to compare the result in your own scene.
 
 ### Adjust the look
 
@@ -79,4 +64,4 @@ Start ZonX and press **Home** to open ReShade. Choose **ZonXhader-v4.ini** in th
 - **No overlay** — Check for the ReShade banner on startup. Confirm you installed beside the running `ZonX.exe` and check your overlay hotkey.
 - **Missing effect** — Add `.\reshade-shaders\Shaders` to **Settings → Effect search paths** in ReShade. Return to **Home → Reload** and select the preset again.
 - **Unexpected colors** — Check that SDR is active and disable other color grading effects while comparing.
-- **Remove v4** — Switch to your previous preset, exit ZonX and remove only `ZonXhader-v4.ini` and `ScarletCrispV4.fx`. Leave shared ReShade and OptiScaler files in place.
+- **Remove ZonXhader** — Switch to your previous preset, exit ZonX and remove only `ZonXhader.ini` and `ZonXhader.fx`. Leave shared ReShade and OptiScaler files in place.
